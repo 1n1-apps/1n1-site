@@ -32,8 +32,8 @@ The implementation plan at `docs/plans/<issue>-<slug>.md` is the checklist this 
 5. `docs/design/web-conventions.md` for structure, HTML, CSS, scripting, accessibility and
    performance; `docs/design/visual-system.md` for the tokens, type and layout every page uses.
 6. Only the runbooks under `docs/runbooks/` that apply: `deploy.md` before touching the build or
-   hosting, `privacy-policies.md` before touching a policy, `adding-an-app.md` when an app joins the
-   site.
+   hosting, `privacy-policies.md` before touching a policy, `terms-of-service.md` before touching
+   an app's terms, `adding-an-app.md` when an app joins the site.
 
 If these sources conflict, or the work expands approved product scope, stop and surface the conflict.
 Do not silently choose a new direction.
@@ -89,6 +89,9 @@ This contract selects the procedure; it does not replace the skill.
 - A privacy policy states what its app actually does, checked against the app's code and
   dependencies at the time of writing, and stays at its stable URL (`/privacy/<app>`) once it has
   been given to a store. `docs/runbooks/privacy-policies.md` owns the procedure.
+- An app's terms of service follow the same rules at `/terms/<app>`: facts checked against the app,
+  every legal choice in them the owner's, a new version for every change (ADR 0027).
+  `docs/runbooks/terms-of-service.md` owns the procedure.
 - No analytics, trackers, third-party embeds, fonts loaded from a third party, or contact forms
   without an owner decision recorded in an ADR. Contact details appear as text.
 
@@ -134,6 +137,7 @@ or a check could have caught is a test-suite defect: fix the suite alongside the
 | a script, a build step or page logic | a focused unit test |
 | a page or component | the screenshots above, and a browser review where the plan names one |
 | a privacy policy | the check against the app's current code and dependencies, recorded in the plan; the stable URL unchanged |
+| terms of service | the check against the app, and the owner's answer to each legal choice, recorded in the plan; the stable URL unchanged |
 | an image | nothing by hand: regenerate in `1n1-studio` and copy in |
 | a dependency or lockfile | the owner's approval and the reason, in the PR |
 | a load-bearing technical decision | an accepted ADR in the same PR |

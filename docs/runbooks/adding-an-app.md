@@ -23,6 +23,10 @@ An app arrives as two files and its icon. No template changes.
    `src/_data/policiesInForce.json` (`[{ "version": 1, "from": "<the day it goes live>" }]`), all
    written by `privacy-policies.md` § Versions. It must be in force before the app is submitted to a
    store.
+   For an app with a purchase, its terms of service go the same way: `src/terms/<app>/v1.md`,
+   `src/terms/<app>.njk` copied from Meantime's, v1's digest in `src/terms/frozen.json`, and its
+   entry in `src/_data/termsInForce.json`, by `terms-of-service.md`. A free app with nothing to
+   sell has no terms. Add a `Terms` row to `details`, beside the privacy policy's.
 4. **Build and check:** `bun run build`, `lint`, `check:links`, `check:a11y`. The home page and the
    apps list pick the app up from its file.
 5. **Evidence:** screenshots of the new pages at a phone and a desktop width in both themes, and the
@@ -35,9 +39,12 @@ An app arrives as two files and its icon. No template changes.
      a gallery under the app's heading;
    - `features` and `plus`: checked against the released build, so a feature the release added or
      changed is on the page and nothing on the page is missing from the app;
-   - the privacy policy: checked against the same build (`privacy-policies.md`).
+   - the privacy policy: checked against the same build (`privacy-policies.md`);
+   - the terms of service, for an app with a purchase: checked against the same build
+     (`terms-of-service.md`).
 
    Any new or changed words go through `1n1-studio/copy/` for approval first. Repeat at every release
    that changes features, Plus, screenshots or the store listing.
 
-URLs use the app's store name, lowercased: `/apps/meantime/`, `/privacy/meantime/`.
+URLs use the app's store name, lowercased: `/apps/meantime/`, `/privacy/meantime/`,
+`/terms/meantime/`.

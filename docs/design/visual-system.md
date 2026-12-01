@@ -73,5 +73,6 @@ and the page is identical at rest. `check:a11y` audits the page at rest for that
 | 760 px and up | `5fr 8px 7fr`: the half stays in view, the content scrolls beside it |
 
 Page kinds, one template each (`src/_includes/`): home, apps list, app page (`app.njk`), contact,
-privacy index and policy (`policy.njk`), and the 404 page. The theme toggle is fixed in the top-right
+privacy index and policy (`policy.njk`), terms index and terms (`terms.njk`, the policy's article
+without its tables, ADR 0027), and the 404 page. The theme toggle is fixed in the top-right
 corner of every page.
