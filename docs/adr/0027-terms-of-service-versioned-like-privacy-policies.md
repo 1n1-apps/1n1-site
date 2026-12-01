@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-01
 ticket: E2-T3
 deciders: [owner]
@@ -45,8 +45,8 @@ merges and comes into force only when it's promoted (owner, 2026-10-10).
    `src/_data/termsInForce.json`, in the same shape as `policiesInForce.json`. Every version's digest
    is in `src/terms/frozen.json`, and the frozen-version test covers both directories.
 3. **One set of version functions.** `versionsOf`, `versionHistory` (renamed from `policyHistory`)
-   and `inForce` take an optional document name, `kind`, used only in build errors. The terms pass
-   `"terms"`; the policies default to `"policy"`. The build refuses a terms record the same way it
+   and `inForce` take the document's name, `kind`, used only in build errors: `"policy"` or
+   `"terms"`, always passed, so neither document is the implicit one. The build refuses a terms record the same way it
    refuses a policy record: a missing file, versions out of order, a date before the last.
 4. **One layout.** The version line and the version list move to `src/_includes/versions.njk`, used
    by `policy-article.njk` and `terms-article.njk`. The terms article uses the policy's `policy`

@@ -11,10 +11,10 @@ tokens these rules apply; `docs/runbooks/deploy.md` owns the build and hosting.
   headings, table headers, the toggle's name), and each one is listed in `1n1-studio/copy/website.md`
   like any other string.
 - One template per page kind (home, apps index, app page, contact, privacy policy, terms of
-  service). A new app is a
-  content entry, not a new template.
+  service). A new app is a content entry, not a new template.
 - URLs are lowercase, hyphenated, without a file extension, and stable: `/`, `/apps`, `/apps/<app>`,
-  `/contact`, `/privacy/<app>`, `/terms/<app>` (ADR 0027). Changing a published URL needs an ADR and a redirect.
+  `/contact`, `/privacy/<app>`, `/terms/<app>` (ADR 0027). Changing a published URL needs an ADR and
+  a redirect.
 
 ## HTML
 

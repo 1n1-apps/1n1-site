@@ -83,13 +83,13 @@ repository unless named otherwise.
 | --- | --- |
 | Free, with ads in the free version | brief § Monetization; ADR 0389; in-app help `ads` (`src/copy/help.ts`) |
 | No account, no server; data stays on the phone; 1n1 never receives it | privacy policy v3 § What stays on your phone; ADR 0387 context (no backend, no account) |
-| Export data saves everything to a file; Import data reads it in, on the same or a new phone | ADR 0044b; in-app help (`help.ts`, moving to a new phone) |
+| Export data saves plans, alarms, logs and settings to a file (not an alarm's chosen sound, Plus or the free week); Import data reads it in, on the same or a new phone | ADR 0044b; in-app help (`help.ts`, moving to a new phone) |
 | Without an export or Android backup, data can't be recovered | privacy policy v3 (Android backup; no server) |
 | Ads from Google AdMob; consent where the law requires it; changed under Privacy choices | privacy policy v3 § Ads; ADR 0389; 1n1-studio ADR 0016 |
 | Plus is one Google Play purchase, not a subscription; nothing renews | ADR 0387 decision 1 (one non-consumable product); help `plusSubscription` |
 | Plus removes ads and unlocks what its page lists | help `plusWhat`, `ads`; amendment 0032 decision 4 |
 | Plus belongs to the Google account; comes back on a new phone; Restore purchase in Meantime Plus at the top of Settings | ADR 0387 decision 5; help `plusNewPhone`; `src/copy/premium.ts` (`restore`) |
-| Free week: seven days, started by holding the disc, no card, nothing to cancel, ends at midnight after the seventh day; what was made is kept and locks | amendment 0032 decision 2; ADR 0387 decisions 6 and 9; help `plusFreeWeek` |
+| Free week: once, seven days, started by holding the disc, no card, nothing to cancel, ends at midnight after the seventh day; what was made is kept and locks | amendment 0032 decision 2; ADR 0387 decisions 6 and 9; help `plusFreeWeek` |
 | Payment and refunds through Google Play | ADR 0387 (Play is the only record); privacy policy v3 § Purchases |
 | On a refund, Meantime learns it from Play at its next answer; nothing deleted; features lock; ads return | ADR 0387 decisions 5 and 9; help `plusRefund` |
 | Alarms depend on Android, battery saving, the maker's settings, permissions, volume, the phone being on | ADR 0014 (Doze, battery optimisation); ADR 0353 residual risk (manufacturer battery managers); privacy policy v3 permissions table (notifications refused: alarms don't ring; exact alarms refused: late) |
