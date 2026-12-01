@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { inForce, policyHistory, policyJson, versionsOf } from '../eleventy.config.js';
+import { itKeepsVersionsFrozen } from './frozen.mjs';
 
 const item = (app, version, extra = {}) => ({
   url: `/privacy/${app.toLowerCase()}/v${version}/`,
@@ -135,31 +134,7 @@ describe('policyJson', () => {
  * `src/privacy/frozen.json` holds the digest of every version file; a change to one fails here, and
  * the fix is a new version, never an edit (docs/runbooks/privacy-policies.md).
  */
-describe('frozen policy versions', () => {
-  const frozen = JSON.parse(readFileSync('src/privacy/frozen.json', 'utf8'));
-  const files = readdirSync('src/privacy')
-    .filter((name) => statSync(join('src/privacy', name)).isDirectory())
-    .flatMap((app) =>
-      readdirSync(join('src/privacy', app))
-        .filter((name) => /^v\d+\.md$/.test(name))
-        .map((name) => `${app}/${name}`),
-    )
-    .sort();
-  const digest = (path) =>
-    createHash('sha256')
-      .update(readFileSync(join('src/privacy', path), 'utf8').replace(/\r\n/g, '\n'))
-      .digest('hex');
-
-  it('lists every version file, and nothing else', () => {
-    assert.deepEqual(Object.keys(frozen).sort(), files);
-  });
-
-  for (const path of files) {
-    it(`has not changed ${path} since it was published`, () => {
-      assert.equal(digest(path), frozen[path]);
-    });
-  }
-});
+describe('frozen policy versions', () => itKeepsVersionsFrozen('src/privacy'));
 
 /**
  * The rendered site: the policy's address shows the version in force whole, and `policy.json` is that
