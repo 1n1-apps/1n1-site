@@ -104,17 +104,17 @@ the owner confirms or changes each before merge.
 
 | # | Clause | Drafted | Owner's answer |
 | --- | --- | --- | --- |
-| L1 | Governing law and courts | England and Wales; a consumer elsewhere keeps their own law and courts | owed |
-| L2 | Liability cap | limited to what was paid for Plus; nothing limits death, personal injury by negligence or fraud | owed |
-| L3 | Excluded losses | a missed, late or dismissed alarm or reminder; data lost from the phone; a wrong forecast; unforeseeable loss | owed |
-| L4 | Minimum age | old enough to agree where you live, or a parent's or guardian's permission | owed |
-| L5 | Stopping | you, by uninstalling; 1n1 may stop offering or updating Meantime, and the installed copy keeps working | owed |
-| L6 | Changes | a new version applies from its day and never takes back a purchase | owed |
-| L7 | "As it is" | no promise of no mistakes, every phone, or every feature in every update | owed |
-| L8 | Updates to Plus | may add to Plus or change how its features work | owed |
-| L9 | Advertisers | anything bought from an advertiser is between the person and the advertiser | owed |
-| T1 | Trader details | none in the terms; 1n1 is named as the party, with `contact@1n1.uk`. Who 1n1 is legally, and whether the terms show an address, is the owner's | owed |
-| D1 | The day v1 comes into force | the merge day | owed |
+| L1 | Governing law and courts | England and Wales; a consumer elsewhere keeps their own law and courts | approved as drafted, owner, 2026-12-01 |
+| L2 | Liability cap | limited to what was paid for Plus; nothing limits death, personal injury by negligence or fraud | approved as drafted, owner, 2026-12-01 |
+| L3 | Excluded losses | a missed, late or dismissed alarm or reminder; data lost from the phone; a wrong forecast; unforeseeable loss | approved as drafted, owner, 2026-12-01 |
+| L4 | Minimum age | old enough to agree where you live, or a parent's or guardian's permission | approved as drafted, owner, 2026-12-01 |
+| L5 | Stopping | you, by uninstalling; 1n1 may stop offering or updating Meantime, and the installed copy keeps working | approved as drafted, owner, 2026-12-01 |
+| L6 | Changes | a new version applies from its day and never takes back a purchase | approved as drafted, owner, 2026-12-01 |
+| L7 | "As it is" | no promise of no mistakes, every phone, or every feature in every update | approved as drafted, owner, 2026-12-01 |
+| L8 | Updates to Plus | may add to Plus or change how its features work | approved as drafted, owner, 2026-12-01 |
+| L9 | Advertisers | anything bought from an advertiser is between the person and the advertiser | approved as drafted, owner, 2026-12-01 |
+| T1 | Trader details | none in the terms; 1n1 is named as the party, with `contact@1n1.uk`. Who 1n1 is legally, and whether the terms show an address, is the owner's | approved as drafted, owner, 2026-12-01 |
+| D1 | The day v1 comes into force | the merge day | 2026-12-02, owner, 2026-12-01 |
 
 ## Content and data flow
 
@@ -165,7 +165,7 @@ the owner confirms or changes each before merge.
 | 2 | Frozen test and record errors | ✅ | `tests/frozen.mjs`, `tests/terms-versions.test.mjs` |
 | 3 | Terms checked against the app | ✅ | `src/terms/meantime/v1.md`; § Fact check |
 | 4 | Footer, index and Meantime's page link the terms | ✅ | `src/_includes/base.njk`, `src/terms/index.njk`, `src/apps/meantime.md` |
-| 5 | Voice; owner's answers to the legal choices | ⚠️ answers owed | § Owner decisions; merge waits on them |
+| 5 | Voice; owner's answers to the legal choices | ✅ | § Owner decisions: approved as drafted, 2026-12-01 |
 | 6 | Checks and screenshots | ✅ | `docs/evidence/issue-27-terms/` |
 | 7 | ADR and runbooks | ✅ | ADR 0027, `docs/runbooks/terms-of-service.md` |
 
@@ -173,4 +173,5 @@ the owner confirms or changes each before merge.
   the free week says "once" and Export names what it saves (review); screenshots use reduced motion.
 - **ADR reconciled:** ADR 0027 matches what was built, status `accepted`.
 - **Evidence captured:** the twelve screenshots listed above.
-- **Nothing deferred:** every criterion is built; criterion 5's answers are the owner's, before merge.
+- **Nothing deferred:** every criterion is met; the owner approved the terms and labels as drafted on
+  2026-12-01, from the sign-off page.
