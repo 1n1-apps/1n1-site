@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { inForce, policyHistory, policyJson, versionsOf } from '../eleventy.config.js';
+import { inForce, versionHistory, policyJson, versionsOf } from '../eleventy.config.js';
 import { itKeepsVersionsFrozen } from './frozen.mjs';
 
 const item = (app, version, extra = {}) => ({
@@ -33,7 +33,7 @@ describe('versionsOf', () => {
  * per the owner (2026-10-10): a version is published when it merges and comes into force only when
  * a release promotes it, which is weeks later. `src/_data/policiesInForce.json` is that record.
  */
-describe('policyHistory', () => {
+describe('versionHistory', () => {
   const three = [item('Meantime', 1), item('Meantime', 2), item('Meantime', 3)];
   const record = {
     Meantime: [
@@ -44,7 +44,7 @@ describe('policyHistory', () => {
 
   it('says when each version was in force, and that a newer one is not yet', () => {
     assert.deepEqual(
-      policyHistory(three, 'Meantime', record).map(({ item: i, from, until }) => [
+      versionHistory(three, 'Meantime', record).map(({ item: i, from, until }) => [
         i.data.version,
         from,
         until,
@@ -58,14 +58,14 @@ describe('policyHistory', () => {
   });
 
   it('refuses an app with nothing in force', () => {
-    assert.throws(() => policyHistory(three, 'Meantime', {}), /no version of Meantime/);
-    assert.throws(() => policyHistory(three, 'Meantime', { Meantime: [] }), /no version/);
+    assert.throws(() => versionHistory(three, 'Meantime', {}), /no version of Meantime/);
+    assert.throws(() => versionHistory(three, 'Meantime', { Meantime: [] }), /no version/);
   });
 
   it('refuses a record naming a version that has no file', () => {
     const record4 = { Meantime: [{ version: 4, from: '2026-10-08' }] };
     assert.throws(
-      () => policyHistory(three, 'Meantime', record4),
+      () => versionHistory(three, 'Meantime', record4),
       /v4 is in force but has no file/,
     );
   });
@@ -77,14 +77,14 @@ describe('policyHistory', () => {
         { version: 1, from: '2026-11-02' },
       ],
     };
-    assert.throws(() => policyHistory(three, 'Meantime', backwards), /out of order/);
+    assert.throws(() => versionHistory(three, 'Meantime', backwards), /out of order/);
     const early = {
       Meantime: [
         { version: 1, from: '2026-10-08' },
         { version: 2, from: '2026-10-01' },
       ],
     };
-    assert.throws(() => policyHistory(three, 'Meantime', early), /before v1/);
+    assert.throws(() => versionHistory(three, 'Meantime', early), /before v1/);
   });
 });
 
@@ -172,7 +172,7 @@ describe('the rendered policy pages', async () => {
   });
 
   it('publishes a version not yet promoted, and says it is not in force', () => {
-    for (const { item: v, from } of policyHistory(versions, 'Meantime', record)) {
+    for (const { item: v, from } of versionHistory(versions, 'Meantime', record)) {
       if (from !== null) continue;
       assert.match(
         page(v.url),

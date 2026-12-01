@@ -9,5 +9,5 @@ upLabel: Privacy
 {% set policy = { app: app, version: version, summary: summary } %}
 {% set policyBody = content %}
 {% set policyUrl = page.url %}
-{% set history = collections.policyVersions | policyHistory(app, policiesInForce) %}
+{% set history = collections.policyVersions | versionHistory(app, policiesInForce) %}
 {% include "policy-article.njk" %}

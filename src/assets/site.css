@@ -625,7 +625,7 @@ a:hover {
   font-size: var(--step-1);
 }
 
-/* Privacy policy */
+/* Privacy policies and terms of service share this article layout (ADR 0027). */
 .policy {
   display: flex;
   flex-direction: column;
