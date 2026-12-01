@@ -57,6 +57,8 @@ details:
     text: Free, with ads. Meantime Plus is a one-off purchase in the app.
   - term: Your data
     text: 'Stays on your phone, except what the <a href="/privacy/meantime/">privacy policy</a> lists.'
+  - term: Terms
+    text: 'The <a href="/terms/meantime/">terms of service</a> for using Meantime and buying Plus.'
   - term: Support
     text: '<a href="mailto:contact@1n1.uk">contact@1n1.uk</a>'
 ---
