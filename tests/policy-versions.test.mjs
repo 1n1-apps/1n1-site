@@ -14,18 +14,24 @@ describe('versionsOf', () => {
   it("keeps one app's versions, oldest first", () => {
     const items = [item('Meantime', 2), item('Other', 1), item('Meantime', 1)];
     assert.deepEqual(
-      versionsOf(items, 'Meantime').map((i) => i.data.version),
+      versionsOf(items, 'Meantime', 'policy').map((i) => i.data.version),
       [1, 2],
     );
   });
 
   it('refuses an app with a gap or a repeat in its versions', () => {
-    assert.throws(() => versionsOf([item('Meantime', 1), item('Meantime', 3)], 'Meantime'), /v2/);
-    assert.throws(() => versionsOf([item('Meantime', 1), item('Meantime', 1)], 'Meantime'), /v2/);
+    assert.throws(
+      () => versionsOf([item('Meantime', 1), item('Meantime', 3)], 'Meantime', 'policy'),
+      /v2/,
+    );
+    assert.throws(
+      () => versionsOf([item('Meantime', 1), item('Meantime', 1)], 'Meantime', 'policy'),
+      /v2/,
+    );
   });
 
   it('refuses an app with no versions', () => {
-    assert.throws(() => versionsOf([], 'Meantime'), /no policy versions for Meantime/);
+    assert.throws(() => versionsOf([], 'Meantime', 'policy'), /no policy versions for Meantime/);
   });
 });
 
@@ -44,7 +50,7 @@ describe('versionHistory', () => {
 
   it('says when each version was in force, and that a newer one is not yet', () => {
     assert.deepEqual(
-      versionHistory(three, 'Meantime', record).map(({ item: i, from, until }) => [
+      versionHistory(three, 'Meantime', record, 'policy').map(({ item: i, from, until }) => [
         i.data.version,
         from,
         until,
@@ -58,14 +64,17 @@ describe('versionHistory', () => {
   });
 
   it('refuses an app with nothing in force', () => {
-    assert.throws(() => versionHistory(three, 'Meantime', {}), /no version of Meantime/);
-    assert.throws(() => versionHistory(three, 'Meantime', { Meantime: [] }), /no version/);
+    assert.throws(() => versionHistory(three, 'Meantime', {}, 'policy'), /no version of Meantime/);
+    assert.throws(
+      () => versionHistory(three, 'Meantime', { Meantime: [] }, 'policy'),
+      /no version/,
+    );
   });
 
   it('refuses a record naming a version that has no file', () => {
     const record4 = { Meantime: [{ version: 4, from: '2026-10-08' }] };
     assert.throws(
-      () => versionHistory(three, 'Meantime', record4),
+      () => versionHistory(three, 'Meantime', record4, 'policy'),
       /v4 is in force but has no file/,
     );
   });
@@ -77,22 +86,25 @@ describe('versionHistory', () => {
         { version: 1, from: '2026-11-02' },
       ],
     };
-    assert.throws(() => versionHistory(three, 'Meantime', backwards), /out of order/);
+    assert.throws(() => versionHistory(three, 'Meantime', backwards, 'policy'), /out of order/);
     const early = {
       Meantime: [
         { version: 1, from: '2026-10-08' },
         { version: 2, from: '2026-10-01' },
       ],
     };
-    assert.throws(() => versionHistory(three, 'Meantime', early), /before v1/);
+    assert.throws(() => versionHistory(three, 'Meantime', early, 'policy'), /before v1/);
   });
 });
 
 describe('inForce', () => {
   it('is the last version promoted, not the newest published', () => {
-    const current = inForce([item('Meantime', 1), item('Meantime', 2)], 'Meantime', {
-      Meantime: [{ version: 1, from: '2026-10-08' }],
-    });
+    const current = inForce(
+      [item('Meantime', 1), item('Meantime', 2)],
+      'Meantime',
+      { Meantime: [{ version: 1, from: '2026-10-08' }] },
+      'policy',
+    );
     assert.equal(current.item.data.version, 1);
     assert.equal(current.from, '2026-10-08');
   });
@@ -157,8 +169,9 @@ describe('the rendered policy pages', async () => {
         data: { app: 'Meantime', version: Number(p.url.match(/v(\d+)/)[1]) },
       })),
     'Meantime',
+    'policy',
   );
-  const latest = inForce(versions, 'Meantime', record).item;
+  const latest = inForce(versions, 'Meantime', record, 'policy').item;
   const json = JSON.parse(page('/privacy/meantime/policy.json'));
 
   it("shows the version in force, its text and its whole permissions table at the policy's address", () => {
@@ -172,7 +185,7 @@ describe('the rendered policy pages', async () => {
   });
 
   it('publishes a version not yet promoted, and says it is not in force', () => {
-    for (const { item: v, from } of versionHistory(versions, 'Meantime', record)) {
+    for (const { item: v, from } of versionHistory(versions, 'Meantime', record, 'policy')) {
       if (from !== null) continue;
       assert.match(
         page(v.url),

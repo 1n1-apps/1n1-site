@@ -58,11 +58,11 @@ export function longDate(value) {
 
 // Terms of service are versioned the same way (ADR 0027): `src/terms/<app>/v<n>.md`, with
 // `src/_data/termsInForce.json` as their record. Every function below takes the document's name,
-// `kind`, only to say which document a build error is about.
+// `kind` ("policy" or "terms"), only to say which document a build error is about.
 
 // One app's versions, oldest first. They must run v1, v2, … with no gap or repeat: a release record
 // names a version by number, and it has to be the page it meant.
-export function versionsOf(items, app, kind = 'policy') {
+export function versionsOf(items, app, kind) {
   const versions = items
     .filter((item) => item.data.app === app)
     .sort((a, b) => a.data.version - b.data.version);
@@ -79,7 +79,7 @@ export function versionsOf(items, app, kind = 'policy') {
 // (exclusive), or `from: null` for a version published and not yet in force. The record lists the
 // versions an app has promoted, in order, each with the day it came into force; a version is never
 // promoted twice, and the record never names a version that has no file.
-export function versionHistory(items, app, record, kind = 'policy') {
+export function versionHistory(items, app, record, kind) {
   const versions = versionsOf(items, app, kind);
   const entries = record?.[app];
   if (!Array.isArray(entries) || entries.length === 0) {
@@ -113,7 +113,7 @@ export function versionHistory(items, app, record, kind = 'policy') {
 }
 
 // The version in force: the last one the record promoted.
-export function inForce(items, app, record, kind = 'policy') {
+export function inForce(items, app, record, kind) {
   return versionHistory(items, app, record, kind)
     .filter((entry) => entry.from !== null)
     .at(-1);

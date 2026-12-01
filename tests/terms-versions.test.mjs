@@ -58,10 +58,6 @@ describe('terms versions and their record', () => {
       /Meantime's terms v2 comes into force before v1/,
     );
   });
-
-  it('still says "policy" when no document is named', () => {
-    assert.throws(() => versionsOf([], 'Meantime'), /no policy versions for Meantime/);
-  });
 });
 
 describe('frozen terms versions', () => itKeepsVersionsFrozen('src/terms'));
