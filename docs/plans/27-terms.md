@@ -154,3 +154,23 @@ the owner confirms or changes each before merge.
 
 - A link to the terms from inside Meantime — the Issue's non-goal → no work needed now.
 - Play Console — the owner's → no work needed.
+
+---
+
+## Delivered
+
+| # | Criterion | Status | Where |
+| --- | --- | --- | --- |
+| 1 | Address, frozen versions, in-force record | ✅ | `src/terms/`, `src/_data/termsInForce.json` |
+| 2 | Frozen test and record errors | ✅ | `tests/frozen.mjs`, `tests/terms-versions.test.mjs` |
+| 3 | Terms checked against the app | ✅ | `src/terms/meantime/v1.md`; § Fact check |
+| 4 | Footer, index and Meantime's page link the terms | ✅ | `src/_includes/base.njk`, `src/terms/index.njk`, `src/apps/meantime.md` |
+| 5 | Voice; owner's answers to the legal choices | ⚠️ answers owed | § Owner decisions; merge waits on them |
+| 6 | Checks and screenshots | ✅ | `docs/evidence/issue-27-terms/` |
+| 7 | ADR and runbooks | ✅ | ADR 0027, `docs/runbooks/terms-of-service.md` |
+
+- **Plan deviations:** `kind` is a required argument rather than defaulting to `"policy"` (review);
+  the free week says "once" and Export names what it saves (review); screenshots use reduced motion.
+- **ADR reconciled:** ADR 0027 matches what was built, status `accepted`.
+- **Evidence captured:** the twelve screenshots listed above.
+- **Nothing deferred:** every criterion is built; criterion 5's answers are the owner's, before merge.
