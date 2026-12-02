@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Terms of service
+section: terms
+permalink: /terms/
+description: Each 1n1 app's terms of service.
+---
+<h1>Terms of service</h1>
+<p>Each app has its own terms.</p>
+<ul class="plain">
+{% for t in collections.terms %}<li><a href="{{ t.url }}">{{ t.data.app }}</a></li>
+{% endfor %}</ul>

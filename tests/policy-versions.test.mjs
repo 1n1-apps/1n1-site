@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { inForce, policyHistory, policyJson, versionsOf } from '../eleventy.config.js';
+import { inForce, versionHistory, policyJson, versionsOf } from '../eleventy.config.js';
+import { itKeepsVersionsFrozen } from './frozen.mjs';
 
 const item = (app, version, extra = {}) => ({
   url: `/privacy/${app.toLowerCase()}/v${version}/`,
@@ -15,18 +14,24 @@ describe('versionsOf', () => {
   it("keeps one app's versions, oldest first", () => {
     const items = [item('Meantime', 2), item('Other', 1), item('Meantime', 1)];
     assert.deepEqual(
-      versionsOf(items, 'Meantime').map((i) => i.data.version),
+      versionsOf(items, 'Meantime', 'policy').map((i) => i.data.version),
       [1, 2],
     );
   });
 
   it('refuses an app with a gap or a repeat in its versions', () => {
-    assert.throws(() => versionsOf([item('Meantime', 1), item('Meantime', 3)], 'Meantime'), /v2/);
-    assert.throws(() => versionsOf([item('Meantime', 1), item('Meantime', 1)], 'Meantime'), /v2/);
+    assert.throws(
+      () => versionsOf([item('Meantime', 1), item('Meantime', 3)], 'Meantime', 'policy'),
+      /v2/,
+    );
+    assert.throws(
+      () => versionsOf([item('Meantime', 1), item('Meantime', 1)], 'Meantime', 'policy'),
+      /v2/,
+    );
   });
 
   it('refuses an app with no versions', () => {
-    assert.throws(() => versionsOf([], 'Meantime'), /no policy versions for Meantime/);
+    assert.throws(() => versionsOf([], 'Meantime', 'policy'), /no policy versions for Meantime/);
   });
 });
 
@@ -34,7 +39,7 @@ describe('versionsOf', () => {
  * per the owner (2026-10-10): a version is published when it merges and comes into force only when
  * a release promotes it, which is weeks later. `src/_data/policiesInForce.json` is that record.
  */
-describe('policyHistory', () => {
+describe('versionHistory', () => {
   const three = [item('Meantime', 1), item('Meantime', 2), item('Meantime', 3)];
   const record = {
     Meantime: [
@@ -45,7 +50,7 @@ describe('policyHistory', () => {
 
   it('says when each version was in force, and that a newer one is not yet', () => {
     assert.deepEqual(
-      policyHistory(three, 'Meantime', record).map(({ item: i, from, until }) => [
+      versionHistory(three, 'Meantime', record, 'policy').map(({ item: i, from, until }) => [
         i.data.version,
         from,
         until,
@@ -59,14 +64,17 @@ describe('policyHistory', () => {
   });
 
   it('refuses an app with nothing in force', () => {
-    assert.throws(() => policyHistory(three, 'Meantime', {}), /no version of Meantime/);
-    assert.throws(() => policyHistory(three, 'Meantime', { Meantime: [] }), /no version/);
+    assert.throws(() => versionHistory(three, 'Meantime', {}, 'policy'), /no version of Meantime/);
+    assert.throws(
+      () => versionHistory(three, 'Meantime', { Meantime: [] }, 'policy'),
+      /no version/,
+    );
   });
 
   it('refuses a record naming a version that has no file', () => {
     const record4 = { Meantime: [{ version: 4, from: '2026-10-08' }] };
     assert.throws(
-      () => policyHistory(three, 'Meantime', record4),
+      () => versionHistory(three, 'Meantime', record4, 'policy'),
       /v4 is in force but has no file/,
     );
   });
@@ -78,22 +86,25 @@ describe('policyHistory', () => {
         { version: 1, from: '2026-11-02' },
       ],
     };
-    assert.throws(() => policyHistory(three, 'Meantime', backwards), /out of order/);
+    assert.throws(() => versionHistory(three, 'Meantime', backwards, 'policy'), /out of order/);
     const early = {
       Meantime: [
         { version: 1, from: '2026-10-08' },
         { version: 2, from: '2026-10-01' },
       ],
     };
-    assert.throws(() => policyHistory(three, 'Meantime', early), /before v1/);
+    assert.throws(() => versionHistory(three, 'Meantime', early, 'policy'), /before v1/);
   });
 });
 
 describe('inForce', () => {
   it('is the last version promoted, not the newest published', () => {
-    const current = inForce([item('Meantime', 1), item('Meantime', 2)], 'Meantime', {
-      Meantime: [{ version: 1, from: '2026-10-08' }],
-    });
+    const current = inForce(
+      [item('Meantime', 1), item('Meantime', 2)],
+      'Meantime',
+      { Meantime: [{ version: 1, from: '2026-10-08' }] },
+      'policy',
+    );
     assert.equal(current.item.data.version, 1);
     assert.equal(current.from, '2026-10-08');
   });
@@ -135,31 +146,7 @@ describe('policyJson', () => {
  * `src/privacy/frozen.json` holds the digest of every version file; a change to one fails here, and
  * the fix is a new version, never an edit (docs/runbooks/privacy-policies.md).
  */
-describe('frozen policy versions', () => {
-  const frozen = JSON.parse(readFileSync('src/privacy/frozen.json', 'utf8'));
-  const files = readdirSync('src/privacy')
-    .filter((name) => statSync(join('src/privacy', name)).isDirectory())
-    .flatMap((app) =>
-      readdirSync(join('src/privacy', app))
-        .filter((name) => /^v\d+\.md$/.test(name))
-        .map((name) => `${app}/${name}`),
-    )
-    .sort();
-  const digest = (path) =>
-    createHash('sha256')
-      .update(readFileSync(join('src/privacy', path), 'utf8').replace(/\r\n/g, '\n'))
-      .digest('hex');
-
-  it('lists every version file, and nothing else', () => {
-    assert.deepEqual(Object.keys(frozen).sort(), files);
-  });
-
-  for (const path of files) {
-    it(`has not changed ${path} since it was published`, () => {
-      assert.equal(digest(path), frozen[path]);
-    });
-  }
-});
+describe('frozen policy versions', () => itKeepsVersionsFrozen('src/privacy'));
 
 /**
  * The rendered site: the policy's address shows the version in force whole, and `policy.json` is that
@@ -182,8 +169,9 @@ describe('the rendered policy pages', async () => {
         data: { app: 'Meantime', version: Number(p.url.match(/v(\d+)/)[1]) },
       })),
     'Meantime',
+    'policy',
   );
-  const latest = inForce(versions, 'Meantime', record).item;
+  const latest = inForce(versions, 'Meantime', record, 'policy').item;
   const json = JSON.parse(page('/privacy/meantime/policy.json'));
 
   it("shows the version in force, its text and its whole permissions table at the policy's address", () => {
@@ -197,7 +185,7 @@ describe('the rendered policy pages', async () => {
   });
 
   it('publishes a version not yet promoted, and says it is not in force', () => {
-    for (const { item: v, from } of policyHistory(versions, 'Meantime', record)) {
+    for (const { item: v, from } of versionHistory(versions, 'Meantime', record, 'policy')) {
       if (from !== null) continue;
       assert.match(
         page(v.url),

@@ -1,6 +1,7 @@
 // Eleventy builds the 1n1 site from `src/` into `_site/` (ADR 0002 in this repository).
 // Content lives in Markdown and data files, structure in `src/_includes/`, presentation in
-// `src/assets/site.css`; a new app is one file under `src/apps/` and one under `src/privacy/`.
+// `src/assets/site.css`; a new app is one file under `src/apps/`, and its policy and terms are
+// versioned under `src/privacy/` and `src/terms/`.
 
 import { readFileSync } from 'node:fs';
 
@@ -55,42 +56,48 @@ export function longDate(value) {
 // with the code and promoted only when the release that needs it ships. The policy's own address and
 // `policy.json` beside it show the version in force, and a release checks its build against that.
 
+// Terms of service are versioned the same way (ADR 0027): `src/terms/<app>/v<n>.md`, with
+// `src/_data/termsInForce.json` as their record. Every function below takes the document's name,
+// `kind` ("policy" or "terms"), only to say which document a build error is about.
+
 // One app's versions, oldest first. They must run v1, v2, … with no gap or repeat: a release record
 // names a version by number, and it has to be the page it meant.
-export function versionsOf(items, app) {
+export function versionsOf(items, app, kind) {
   const versions = items
     .filter((item) => item.data.app === app)
     .sort((a, b) => a.data.version - b.data.version);
-  if (versions.length === 0) throw new Error(`no policy versions for ${app}`);
+  if (versions.length === 0) throw new Error(`no ${kind} versions for ${app}`);
   versions.forEach((item, index) => {
     if (item.data.version !== index + 1) {
-      throw new Error(`${app}'s policy versions skip or repeat v${index + 1}`);
+      throw new Error(`${app}'s ${kind} versions skip or repeat v${index + 1}`);
     }
   });
   return versions;
 }
 
-// Every version of one app's policy, oldest first, with when it was in force: `from` and `until`
+// Every version of one app's document, oldest first, with when it was in force: `from` and `until`
 // (exclusive), or `from: null` for a version published and not yet in force. The record lists the
 // versions an app has promoted, in order, each with the day it came into force; a version is never
 // promoted twice, and the record never names a version that has no file.
-export function policyHistory(items, app, record) {
-  const versions = versionsOf(items, app);
+export function versionHistory(items, app, record, kind) {
+  const versions = versionsOf(items, app, kind);
   const entries = record?.[app];
   if (!Array.isArray(entries) || entries.length === 0) {
-    throw new Error(`no version of ${app}'s policy is in force`);
+    throw new Error(`no version of ${app}'s ${kind} is in force`);
   }
   entries.forEach((entry, index) => {
     const previous = entries[index - 1];
     if (!versions.some((item) => item.data.version === entry.version)) {
-      throw new Error(`${app}'s policy v${entry.version} is in force but has no file`);
+      throw new Error(`${app}'s ${kind} v${entry.version} is in force but has no file`);
     }
     if (previous && entry.version <= previous.version) {
-      throw new Error(`${app}'s policy versions come into force out of order at v${entry.version}`);
+      throw new Error(
+        `${app}'s ${kind} versions come into force out of order at v${entry.version}`,
+      );
     }
     if (previous && isoDate(entry.from) < isoDate(previous.from)) {
       throw new Error(
-        `${app}'s policy v${entry.version} comes into force before v${previous.version}`,
+        `${app}'s ${kind} v${entry.version} comes into force before v${previous.version}`,
       );
     }
   });
@@ -106,8 +113,8 @@ export function policyHistory(items, app, record) {
 }
 
 // The version in force: the last one the record promoted.
-export function inForce(items, app, record) {
-  return policyHistory(items, app, record)
+export function inForce(items, app, record, kind) {
+  return versionHistory(items, app, record, kind)
     .filter((entry) => entry.from !== null)
     .at(-1);
 }
@@ -155,10 +162,14 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addCollection('policyVersions', (api) => api.getFilteredByTag('policy-version'));
+  eleventyConfig.addCollection('terms', (api) =>
+    api.getFilteredByTag('terms').sort((a, b) => a.data.order - b.data.order),
+  );
+  eleventyConfig.addCollection('termsVersions', (api) => api.getFilteredByTag('terms-version'));
 
   eleventyConfig.addFilter('isoDate', isoDate);
   eleventyConfig.addFilter('versionsOf', versionsOf);
-  eleventyConfig.addFilter('policyHistory', policyHistory);
+  eleventyConfig.addFilter('versionHistory', versionHistory);
   eleventyConfig.addFilter('inForce', inForce);
   eleventyConfig.addFilter('policyJson', policyJson);
   eleventyConfig.addFilter('longDate', longDate);

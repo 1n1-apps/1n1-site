@@ -34,7 +34,8 @@ permissions (`<applicationId>.…`) are left out. Every page lists every version
 
 The digest freezes a version's **words and data**, its `.md` file. Its presentation comes from
 templates every version shares (`src/_includes/policy.njk`, `policy-article.njk`,
-`permissions-table.njk`); a change there restyles every version at once, which is allowed, but it
+`permissions-table.njk`, and `versions.njk`, which the terms of service share too, ADR 0027); a
+change there restyles every version at once, which is allowed, but it
 must never add, drop or reword what a version says.
 
 ## What a policy states

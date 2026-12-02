@@ -1,0 +1,20 @@
+{#- The version line and the version list every versioned document shares: an app's privacy policy
+    and its terms of service (ADR 0027). `history` is `versionHistory`'s answer, oldest first; `url`
+    is the frozen address of the version being shown. -#}
+{%- macro inForceSpan(entry) -%}
+{%- if entry.from === null -%}published, not yet in force
+{%- elif entry.until === null -%}in force since {{ entry.from | longDate }}
+{%- else -%}in force {{ entry.from | longDate }} to {{ entry.until | longDate }}{%- endif -%}
+{%- endmacro -%}
+
+{%- macro updated(history, url) -%}
+{%- set this = null -%}
+{%- for v in history -%}{%- if v.item.url == url -%}{%- set this = v -%}{%- endif -%}{%- endfor -%}
+<p class="updated">Version {{ this.item.data.version }}, {% if this.from === null %}published, not yet in force{% else %}in force since <time datetime="{{ this.from }}">{{ this.from | longDate }}</time>{% if this.until !== null %}, until <time datetime="{{ this.until }}">{{ this.until | longDate }}</time>{% endif %}{% endif %}</p>
+{%- endmacro -%}
+
+{%- macro versionList(history, url) -%}
+<ul class="versions">
+{% for v in history | reverse %}<li>{% if v.item.url == url %}Version {{ v.item.data.version }}, {{ inForceSpan(v) }} (this one){% else %}<a href="{{ v.item.url }}">Version {{ v.item.data.version }}</a>, {{ inForceSpan(v) }}{% endif %}</li>
+{% endfor %}</ul>
+{%- endmacro -%}

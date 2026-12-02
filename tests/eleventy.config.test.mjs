@@ -73,19 +73,20 @@ describe('the Eleventy configuration', () => {
     assert.ok(e.calls.passthrough.includes('src/app-ads.txt'));
   });
 
-  it('collects the policy versions and registers the policy filters', () => {
+  it('collects the policy and terms versions and registers the version filters', () => {
     const e = fakeEleventy();
     configure(e);
     const asked = [];
     const api = { getFilteredByTag: (tag) => (asked.push(tag), ['v1']) };
     assert.deepEqual(e.calls.collections.policyVersions(api), ['v1']);
-    assert.deepEqual(asked, ['policy-version']);
-    for (const name of ['versionsOf', 'policyHistory', 'inForce', 'policyJson']) {
+    assert.deepEqual(e.calls.collections.termsVersions(api), ['v1']);
+    assert.deepEqual(asked, ['policy-version', 'terms-version']);
+    for (const name of ['versionsOf', 'versionHistory', 'inForce', 'policyJson']) {
       assert.equal(typeof e.calls.filters[name], 'function', name);
     }
   });
 
-  it('orders the apps and the policies by their front matter', () => {
+  it('orders the apps, the policies and the terms by their front matter', () => {
     const e = fakeEleventy();
     configure(e);
     const items = [{ data: { order: 2 } }, { data: { order: 1 } }];
@@ -96,6 +97,10 @@ describe('the Eleventy configuration', () => {
     );
     assert.deepEqual(
       e.calls.collections.policies(api).map((i) => i.data.order),
+      [1, 2],
+    );
+    assert.deepEqual(
+      e.calls.collections.terms(api).map((i) => i.data.order),
       [1, 2],
     );
   });

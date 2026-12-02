@@ -42,3 +42,4 @@ below grouped so the log reads as a map, not a flat list.
 | [0001](0001-record-architecture-decisions-with-adrs.md) | Record architecture decisions with ADRs |
 | [0002](0002-build-with-eleventy-and-deploy-from-actions.md) | Build the site with Eleventy and deploy it to GitHub Pages from Actions |
 | [0003](0003-two-halves-dark-first.md) | Lay the site out as two halves, dark first, with a theme toggle |
+| [0027](0027-terms-of-service-versioned-like-privacy-policies.md) | Publish each app's terms of service at `/terms/<app>/`, versioned like its privacy policy |

@@ -1,0 +1,13 @@
+{#- One version of an app's terms of service (ADR 0027). Set before including: `terms` (the
+    version's data), `termsBody` (its rendered text), `termsUrl` (its own frozen address) and
+    `history` (every version of this app's terms, oldest first, from `versionHistory`). It shares the
+    privacy policy's article layout and its version line and list. -#}
+{%- from "versions.njk" import updated, versionList -%}
+<article class="policy">
+<h1>{{ terms.app }} terms of service</h1>
+{{ updated(history, termsUrl) }}
+<div class="prose">
+{{ termsBody | safe }}
+{{ versionList(history, termsUrl) }}
+</div>
+</article>

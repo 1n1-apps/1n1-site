@@ -1,0 +1,13 @@
+---
+layout: base.njk
+section: terms
+up: /terms/
+upLabel: Terms
+---
+{#- The layout of one frozen terms version, `src/terms/<app>/v<n>.md` (ADR 0027). The terms'
+    current address renders the version in force through the same partial (`src/terms/<app>.njk`). -#}
+{% set terms = { app: app, version: version } %}
+{% set termsBody = content %}
+{% set termsUrl = page.url %}
+{% set history = collections.termsVersions | versionHistory(app, termsInForce, "terms") %}
+{% include "terms-article.njk" %}

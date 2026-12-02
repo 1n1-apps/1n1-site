@@ -1,0 +1,24 @@
+---
+# Rendered from the version pages, so Eleventy renders those first.
+eleventyImport:
+  collections: ["termsVersions"]
+layout: base.njk
+section: terms
+up: /terms/
+upLabel: Terms
+tags: terms
+order: 1
+permalink: /terms/meantime/
+title: Meantime terms of service
+description: The terms for using Meantime and buying Meantime Plus, in plain words.
+app: Meantime
+---
+{#- The terms' one address shows the version in force (`src/_data/termsInForce.json`), rendered
+    exactly as its frozen page (`src/terms/meantime/v<n>.md`). A new version is a new file there,
+    never an edit (ADR 0027). -#}
+{% set history = collections.termsVersions | versionHistory(app, termsInForce, "terms") %}
+{% set current = collections.termsVersions | inForce(app, termsInForce, "terms") %}
+{% set terms = current.item.data %}
+{% set termsBody = current.item.content %}
+{% set termsUrl = current.item.url %}
+{% include "terms-article.njk" %}

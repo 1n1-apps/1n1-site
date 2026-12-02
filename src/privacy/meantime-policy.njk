@@ -5,4 +5,4 @@ eleventyImport:
 permalink: /privacy/meantime/policy.json
 eleventyExcludeFromCollections: true
 ---
-{{ collections.policyVersions | inForce("Meantime", policiesInForce) | policyJson | safe }}
+{{ collections.policyVersions | inForce("Meantime", policiesInForce, "policy") | policyJson | safe }}

@@ -16,8 +16,8 @@ app: Meantime
 {#- The policy's one address shows the version in force (`src/_data/policiesInForce.json`),
     rendered exactly as its frozen page (`src/privacy/meantime/v<n>.md`). A new version is a new
     file there, never an edit, and it comes into force only when a release promotes it. -#}
-{% set history = collections.policyVersions | policyHistory(app, policiesInForce) %}
-{% set current = collections.policyVersions | inForce(app, policiesInForce) %}
+{% set history = collections.policyVersions | versionHistory(app, policiesInForce, "policy") %}
+{% set current = collections.policyVersions | inForce(app, policiesInForce, "policy") %}
 {% set policy = current.item.data %}
 {% set policyBody = current.item.content %}
 {% set policyUrl = current.item.url %}
