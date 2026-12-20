@@ -91,9 +91,11 @@ store name and its repository as "the app repository", never by codename.
 
 **The rule (owner, 2026-10-06):** an app and its policy never disagree.
 
-- **In the app's ticket: publish.** Any change to what the app does with data, a new SDK that can
-  make a request, a new permission, a new network endpoint, a change to what is stored or sent,
-  carries a new policy version in the same delivery: a `1n1-site` PR, linked from the app's PR,
+- **In the app's ticket: publish.** A change to what leaves the phone, a new SDK that can make a
+  request, a new network endpoint, a change to what is sent or shared; a permission added or removed;
+  or anything else that makes the policy untrue, carries a new policy version in the same delivery.
+  Data kept only on the phone that the policy's own words already cover needs none (owner,
+  2026-12-20). A new version is a `1n1-site` PR, linked from the app's PR,
   written by this runbook. The two PRs link each other; the app PR's description names the policy PR,
   or says why the policy needs no change. The site PR has no studio Issue, so it's opened as a direct
   fix with the owner's own `gh` login. Its own `Privacy policy check` line cites the check. It
