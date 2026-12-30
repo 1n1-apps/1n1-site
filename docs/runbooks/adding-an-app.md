@@ -33,10 +33,14 @@ An app arrives as two files and its icon. No template changes.
    browser review the plan names.
 6. **At release** (the app's `store-listing.md` checklist sends you here), in one small PR, before
    or on the day the listing goes live:
-   - `store`: the listing URL. The page then shows "Get <app> on Google Play" in place of `status`;
+   - `store`: the listing URL. The page then shows "Get <app> on Google Play" in place of `status`,
+     and the home and Apps lists drop the status line; delete `status`;
    - `screenshots`: the phone screenshots from the store listing, in `src/assets/apps/<app>/`, each
-     `{ src, alt, width, height }` with an alt text that says what the screen shows. They appear as
-     a gallery under the app's heading;
+     `{ src, webp, alt, width, height }` with an alt text that says what the screen shows: a JPEG
+     `src` and a WebP `webp`, both 440 × 782 for a 1080 × 1920 listing image (twice the gallery's
+     220 px slot). They appear as a gallery under the app's heading;
+   - `questions`: optional, `{ q, a }` pairs shown as a Questions section above Details, taken from
+     the store listing's approved FAQ;
    - `features` and `plus`: checked against the released build, so a feature the release added or
      changed is on the page and nothing on the page is missing from the app;
    - the privacy policy: checked against the same build (`privacy-policies.md`);

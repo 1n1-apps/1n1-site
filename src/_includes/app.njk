@@ -14,8 +14,8 @@ upLabel: Apps
 </section>
 {% if screenshots and screenshots.length %}<section aria-labelledby="shots">
 <h2 id="shots">Screenshots</h2>
-<ul class="shots">
-{% for shot in screenshots %}<li><img src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width or 1080 }}" height="{{ shot.height or 2400 }}" loading="lazy"></li>
+<ul class="shots" tabindex="0" aria-labelledby="shots">
+{% for shot in screenshots %}<li>{% if shot.webp %}<picture><source srcset="{{ shot.webp }}" type="image/webp">{% endif %}<img src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width or 1080 }}" height="{{ shot.height or 2400 }}" loading="lazy">{% if shot.webp %}</picture>{% endif %}</li>
 {% endfor %}</ul>
 </section>
 {% endif %}<section aria-labelledby="what">
@@ -33,6 +33,12 @@ upLabel: Apps
 {% for u in plus.unlocks %}<li><h3>{{ u.title }}</h3><p>{{ u.text }}</p></li>
 {% endfor %}</ul>
 <p class="trial">{{ plus.trial }}{% if plus.thanks %} {{ plus.thanks }}{% endif %}</p>
+</section>
+{% endif %}{% if questions and questions.length %}<section aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<dl class="faq">
+{% for q in questions %}<dt>{{ q.q }}</dt><dd>{{ q.a }}</dd>
+{% endfor %}</dl>
 </section>
 {% endif %}<section aria-labelledby="details">
 <h2 id="details">Details</h2>

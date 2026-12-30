@@ -13,7 +13,7 @@ description: The Android apps 1n1 makes.
 <h2 class="h3"><a href="{{ app.url }}">{{ app.data.name }}</a></h2>
 <p>{{ app.data.summary }}</p>
 <p class="applinks"><a href="/privacy/{{ app.data.slug }}/">Privacy policy</a></p>
-<p class="status">{{ app.data.status }}</p>
+{% if not app.data.store %}<p class="status">{{ app.data.status }}</p>{% endif %}
 </div>
 </li>
 {% endfor %}</ul>

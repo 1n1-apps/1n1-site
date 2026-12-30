@@ -13,7 +13,7 @@ description: Pocket-sized software that clicks. Independent Android apps from 1n
 <h3><a href="{{ app.url }}">{{ app.data.name }}</a></h3>
 <p>{{ app.data.summary }}</p>
 <p class="applinks"><a href="/privacy/{{ app.data.slug }}/">Privacy policy</a></p>
-<p class="status">{{ app.data.status }}</p>
+{% if not app.data.store %}<p class="status">{{ app.data.status }}</p>{% endif %}
 </div>
 </li>
 {% endfor %}</ul>

@@ -616,6 +616,19 @@ a:hover {
   margin: 0;
 }
 
+/* Questions: each answer under its question. */
+.faq dt {
+  font-weight: 700;
+}
+
+.faq dd {
+  margin: var(--space-1) 0 var(--space-4);
+}
+
+.faq dd:last-child {
+  margin-bottom: 0;
+}
+
 .plain {
   list-style: none;
   padding: 0;
